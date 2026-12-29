@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISC-V memory interface · Arman Ouraie</title><meta name="description" content="How should a processor share one memory path between instruction fetches and data requests?">
+<meta property="og:title" content="RISC-V memory interface · Arman Ouraie"><meta property="og:description" content="How should a processor share one memory path between instruction fetches and data requests?">
+<meta property="og:image" content="https://sao311-83.github.io/portrait.jpg">
+<link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><article class="case"><a href="index.html#research">← Back to research</a>
+ <div class="label">Computer architecture</div><h1>RISC-V memory interface</h1><p class="lead">How should a processor share one memory path between instruction fetches and data requests?</p>
+ <div class="diagram"><span>RISC-V<b>32-bit core</b></span> → <span>Arbiter<b>I & D</b></span> → <span>Memory<b>DDR</b></span></div><h2>Design</h2><p>Instruction fetches and data loads or stores can compete for a shared memory port. The interface selects a request and routes the response to the appropriate client.</p><h2>My contribution</h2><p>I built the arbitration interface in Verilog and verified it using randomized SystemVerilog request batches.</p><h2>Results</h2><p>The interface passed 1,200 randomized batches. I am evaluating how separate instruction and data caches affect the number of DDR accesses.</p><div class="actions">Research with <a class="link" href="https://scholar.google.com/citations?user=wE5ee_kAAAAJ&amp;hl=en">Prof. Saeed Safari ↗</a></div></article></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script></body></html>

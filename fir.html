@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial and parallel FIR filters · Arman Ouraie</title><meta name="description" content="How much FPGA area does it take to produce one filtered audio sample per clock?">
+<meta property="og:title" content="Serial and parallel FIR filters · Arman Ouraie"><meta property="og:description" content="How much FPGA area does it take to produce one filtered audio sample per clock?">
+<meta property="og:image" content="https://sao311-83.github.io/portrait.jpg">
+<link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><article class="case"><a href="index.html#projects">← Back to projects</a>
+ <div class="label">FPGA design</div><h1>Serial and parallel FIR filters</h1><p class="lead">How much FPGA area does it take to produce one filtered audio sample per clock?</p>
+ <div class="diagram"><span>Audio<b>Input</b></span> → <span>64 taps<b>Low-pass FIR</b></span> → <span>Audio<b>Output</b></span></div><h2>Design</h2><p>A serial filter reuses a multiplier across taps. A parallel implementation computes products concurrently and uses shifts for two coefficients.</p><h2>My contribution</h2><p>I worked with Bardia Fatemi and Arian Barati to compare the two designs on a DE2 board using Simulink, generated Verilog and Quartus synthesis reports.</p><h2>Results</h2><p>The serial implementation used 2,801 logic elements and produced a sample every 64 enabled cycles. The parallel version used 15,197 logic elements and produced one sample per enabled cycle.</p><div class="actions"><a class="primary" href="lab.html#fir-explorer">Open interactive lab →</a><a class="link" href="https://github.com/SAO311-83/University-Projects/tree/main/FPGA-Lab/03-FIR-Architectures">View code on GitHub ↗</a></div></article></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script></body></html>

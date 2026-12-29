@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit-serial and zero-skip accelerators · Arman Ouraie</title><meta name="description" content="Can a serializer reduce latency by visiting only the set bits of each activation?">
+<meta property="og:title" content="Bit-serial and zero-skip accelerators · Arman Ouraie"><meta property="og:description" content="Can a serializer reduce latency by visiting only the set bits of each activation?">
+<meta property="og:image" content="https://sao311-83.github.io/portrait.jpg">
+<link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><article class="case"><a href="index.html#projects">← Back to projects</a>
+ <div class="label">AI hardware</div><h1>Bit-serial and zero-skip accelerators</h1><p class="lead">Can a serializer reduce latency by visiting only the set bits of each activation?</p>
+ <div class="diagram"><span>17 inputs<b>INT8</b></span> → <span>32 PEs<b>Parallel</b></span> → <span>32 outputs<b>Linear layer</b></span></div><h2>Design</h2><p>A bit-serial datapath visits all eight bits of an input. The zero-skip serializer uses a priority encoder to find and clear one set bit at a time. Both designs schedule 32 processing elements.</p><h2>My contribution</h2><p>I implemented the two datapaths in Verilog and compared them with a four-PE bit-parallel baseline. The cocotb benchmark uses a 40 ns clock and a vector with 22 set bits.</p><h2>Results</h2><p>The bit-serial design took 136 compute cycles and the zero-skip design took 22. End-to-end simulated latency fell from 9.73 to 6.65 µs on this vector. Scheduling and memory traffic also contribute to total time.</p><div class="actions"><a class="primary" href="lab.html#demos">Open interactive lab →</a><a class="link" href="https://github.com/SAO311-83/University-Projects/tree/main/Hardware-for-AI/10-Bit-Serial-and-Zero-Skip-Accelerators">View code on GitHub ↗</a></div></article></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script></body></html>

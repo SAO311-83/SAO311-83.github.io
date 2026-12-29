@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISC-V matrix accelerator · Arman Ouraie</title><meta name="description" content="How can a processor start a matrix operation and check the hardware result?">
+<meta property="og:title" content="RISC-V matrix accelerator · Arman Ouraie"><meta property="og:description" content="How can a processor start a matrix operation and check the hardware result?">
+<meta property="og:image" content="https://sao311-83.github.io/portrait.jpg">
+<link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><article class="case"><a href="index.html#projects">← Back to projects</a>
+ <div class="label">Embedded systems</div><h1>RISC-V matrix accelerator</h1><p class="lead">How can a processor start a matrix operation and check the hardware result?</p>
+ <div class="diagram"><span>AFTAB<b>RISC-V</b></span> → <span>MMIO<b>Registers</b></span> → <span>4 × 4<b>Accelerator</b></span></div><h2>Design</h2><p>The AFTAB core accesses a 4 × 4 matrix multiplier through memory-mapped registers. Firmware writes the operands and dimensions before issuing the start command.</p><h2>My contribution</h2><p>I integrated the accelerator with the core and implemented an interrupt handler that records completion and clears the accelerator status.</p><h2>Results</h2><p>The software compares every output element with a C++ reference product. The supplied example multiplies a 2 × 8 matrix by an 8 × 8 matrix.</p><div class="actions"><a class="link" href="https://github.com/SAO311-83/University-Projects/tree/main/Core-Based-Embedded-System-Design/03-Matrix-Multiplication-Accelerator">View code on GitHub ↗</a></div></article></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script></body></html>
