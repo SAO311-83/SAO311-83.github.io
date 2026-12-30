@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#26291c;--muted:#565944;--accent:#536038;--line:#d9d1b7;--bg:#faf6ea;--tint:#ece6d2;--card:#fffdf6;color-scheme:light}
+:root{--ink:#26291c;--muted:#565944;--accent:#536038;--line:#d9d1b7;--bg:#fcf9f1;--tint:#ece6d2;--card:#fffdf6;color-scheme:light}
 :root.dark{--ink:#fbf6e5;--muted:#d0cdb6;--accent:#c6d693;--line:#505540;--bg:#1b1f16;--tint:#383e2a;--card:#292e20;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 Manrope,Arial,sans-serif}
 main,header,footer{width:min(1160px,90%);margin:auto}
