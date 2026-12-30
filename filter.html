@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIR design space · Arman Ouraie</title><meta name="description" content="Compare FPGA resource use and output rate for a 64-tap audio filter. The endpoints come from Quartus. Intermediate values are estimates.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+
+<main class="studio"><div class="intro"><a class="label" href="lab.html">← Interactive lab</a><h1>FIR design space</h1><p>Compare FPGA resource use and output rate for a 64-tap audio filter. The endpoints come from Quartus. Intermediate values are estimates.</p></div>
+<div class="experiment"><div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="fir-slider" class="text-sm font-medium text-slate-200">Target Throughput Priority</label>
+                <span id="fir-arch-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                  Parallel FIR
+                </span>
+              </div>
+              <input type="range" id="fir-slider" min="0" max="100" value="100" class="w-full">
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+                <span>Area Optimized (Serial)</span>
+                <span>Speed Optimized (Parallel)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btn-fir-serial" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition-all">
+                <div class="text-xs font-mono text-slate-400">Quartus Serial</div>
+                <div class="text-sm font-mono font-bold text-white mt-0.5">2,801 LEs</div>
+                <div class="text-[11px] font-mono text-emerald-400">1 sample / 64 cyc</div>
+              </button>
+              <button id="btn-fir-parallel" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/50 text-left transition-all">
+                <div class="text-xs font-mono text-slate-400">Quartus Parallel</div>
+                <div class="text-sm font-mono font-bold text-white mt-0.5">15,197 LEs</div>
+                <div class="text-[11px] font-mono text-sky-400">1 sample / 1 cyc</div>
+              </button>
+            </div>
+
+            <p id="fir-recommendation" class="text-xs text-slate-300 bg-slate-900/90 border border-slate-800 rounded-xl p-4 leading-relaxed">
+              <strong class="text-sky-400">Design Insight:</strong> The fully parallel 64-tap architecture produces a filtered output every enabled clock cycle (64× higher throughput) at the cost of <span class="font-mono text-white">5.43×</span> more FPGA Logic Elements.
+            </p>
+          </div>
+
+          <!-- Visual Bars -->
+          <div class="lg:col-span-7 rounded-xl bg-slate-900 border border-slate-800 p-6 space-y-6">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-2">
+                <span class="text-slate-300">FPGA Logic Elements (Area)</span>
+                <span id="fir-le-val" class="text-sky-400 font-bold">15,197 LEs</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-slate-800 overflow-hidden">
+                <div id="fir-le-bar" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                <span>0 LEs</span>
+                <span>Serial: 2,801</span>
+                <span>Parallel: 15,197</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-2">
+                <span class="text-slate-300">Relative Throughput (Samples / 64 Cycles)</span>
+                <span id="fir-tp-val" class="text-emerald-400 font-bold">64.0 samples / 64 cyc</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-slate-800 overflow-hidden">
+                <div id="fir-tp-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                <span>Serial: 1</span>
+                <span>32</span>
+                <span>Parallel: 64</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap justify-between gap-4 text-xs font-mono">
+              <div>
+                <span class="text-slate-500">Cycles / Sample:</span>
+                <span id="fir-cps" class="text-white font-bold ml-1">1 cycle</span>
+              </div>
+              <div>
+                <span class="text-slate-500">Area Overhead vs. Serial:</span>
+                <span id="fir-overhead" class="text-sky-400 font-bold ml-1">5.43×</span>
+              </div>
+              <div>
+                <span class="text-slate-500">Throughput Gain:</span>
+                <span id="fir-gain" class="text-emerald-400 font-bold ml-1">64.0×</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="row next"><a class="link" href="fir.html">Read the project →</a><a href="lab.html">All experiments</a></div></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script><script src="filter.js"></script></body></html>

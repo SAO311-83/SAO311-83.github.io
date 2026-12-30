@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkers with Minimax · Arman Ouraie</title><meta name="description" content="You play red and move first. Select a piece, then a highlighted square. Change the search settings before making your move.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+
+<main class="studio"><div class="intro"><a class="label" href="lab.html">← Interactive lab</a><h1>Checkers with Minimax</h1><p>You play red and move first. Select a piece, then a highlighted square. Change the search settings before making your move.</p></div>
+
+<div class="play">
+<div class="tabletop">
+<div class="row"><b id="turn" role="status">Loading Python…</b><span id="count"></span></div>
+<div id="board" aria-label="Checkers board"></div>
+<div class="row controls"><button id="undo" disabled>↶ Undo turn</button><span id="last"></span><button id="reset">New game</button></div>
+</div>
+<div class="analysis">
+<div class="row"><h3>Search settings</h3><button id="defaults">Restore defaults</button></div>
+<fieldset id="params">
+<label>Algorithm<select id="method"><option value="ab">Alpha-beta pruning</option><option value="plain">Plain Minimax</option></select></label>
+<label>Depth<select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<details><summary>Evaluation weights</summary>
+<label>King <input type="range" id="KING_VALUE" min="100" max="300" value="175"><output>175</output></label>
+<label>Capture <input type="range" id="CAPTURE_VALUE" min="0" max="40" value="12"><output>12</output></label>
+<label>Mobility <input type="range" id="MOBILITY_VALUE" min="0" max="12" value="2"><output>2</output></label>
+</details></fieldset>
+<div class="stats"><span>Nodes<b id="nodes">—</b></span><span>Cutoffs<b id="cuts">—</b></span><span>AI score<b id="score">—</b></span></div>
+<div class="codebox"><div class="row"><b id="file">Settings · Python</b><a href="engine.py">Source ↗</a></div>
+<pre id="code" tabindex="0"></pre>
+<div class="row"><button id="config">Settings</button><button id="prev" disabled aria-label="Previous trace step">←</button><span id="step">No moves yet</span><button id="forward" disabled aria-label="Next trace step">→</button></div></div>
+<p id="explain">Change a setting to highlight its value. After a reply, use the arrows to replay the first visit to each search decision.</p>
+</div></div>
+<details class="rules"><summary>Rules, scoring and implementation</summary><p>Red moves up the board. Kings move in both directions. As in my course notebook, captures are optional. A chain of jumps in one direction can be played by selecting its final square. A player without pieces or legal moves loses. The game ends in a draw after 150 individual moves.</p>
+<p>White maximizes the score. Each regular piece is worth 100 points. The evaluation also considers position, advancement, available moves and captures. A cutoff means the remaining alternatives in a branch cannot improve the decision. Statistics describe the last AI search.</p>
+<p>This version runs my Python search in a MicroPython WebAssembly worker. I replaced the Pygame interface and board copying, corrected long jumps and added counters and a trace. The depth limit keeps the demo responsive.</p><a class="link" href="https://github.com/SAO311-83/University-Projects/tree/main/Artificial-Intelligence/02B-Checkers-Minimax">Original notebook on GitHub ↗</a></details></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script><script src="game.js"></script></body></html>

@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MountainCar · Arman Ouraie</title><meta name="description" content="Train a Q-learning agent to build momentum on a hill. Change the state grid or exploration schedule, then watch a trained episode.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+
+<main class="studio"><div class="intro"><a class="label" href="lab.html">← Interactive lab</a><h1>MountainCar</h1><p>Train a Q-learning agent to build momentum on a hill. Change the state grid or exploration schedule, then watch a trained episode.</p></div>
+<div class="experiment"><div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-8 shadow-2xl space-y-6">
+        <!-- Top Action & Metrics Bar -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="mc-btn-train" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Train 500 Episodes
+            </button>
+            <button id="mc-btn-watch" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-sky-500/20">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              <span id="mc-watch-label">Watch Live Episode</span>
+            </button>
+            <button id="mc-btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono text-xs sm:text-sm transition-all">
+              Reset Q-Table
+            </button>
+          </div>
+
+          <!-- Live Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2">
+              <div class="text-[10px] font-mono text-slate-500 uppercase">Episodes</div>
+              <div id="mc-stat-ep" class="text-sm font-mono font-bold text-white">0</div>
+            </div>
+            <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2">
+              <div class="text-[10px] font-mono text-slate-500 uppercase">Epsilon (ε)</div>
+              <div id="mc-stat-eps" class="text-sm font-mono font-bold text-sky-400">1.000</div>
+            </div>
+            <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2">
+              <div class="text-[10px] font-mono text-slate-500 uppercase">Best Return</div>
+              <div id="mc-stat-best" class="text-sm font-mono font-bold text-emerald-400">—</div>
+            </div>
+            <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2">
+              <div class="text-[10px] font-mono text-slate-500 uppercase">Mean (Last 50)</div>
+              <div id="mc-stat-mean" class="text-sm font-mono font-bold text-slate-200">—</div>
+            </div>
+            <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 col-span-2 sm:col-span-1">
+              <div class="text-[10px] font-mono text-slate-500 uppercase">Goal Rate</div>
+              <div id="mc-stat-goal" class="text-sm font-mono font-bold text-emerald-400">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: MountainCar Canvas & Visualizations -->
+          <div class="lg:col-span-8 space-y-5">
+            <!-- Physics Canvas -->
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 relative overflow-hidden">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2 px-1">
+                <span>Environment: MountainCar-v0 (<span class="text-slate-300">x ∈ [-1.2, 0.6]</span>, goal <span class="text-emerald-400">x ≥ 0.5</span>)</span>
+                <span id="mc-live-step" class="text-sky-400">Step: 0 / 200 • Action: Coast</span>
+              </div>
+              <canvas id="mc-env-canvas" class="w-full h-56 sm:h-64 rounded-lg block"></canvas>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Return Curve -->
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono text-slate-300 font-semibold">Episode Return Curve</span>
+                  <span class="text-[10px] font-mono text-slate-500">Range: -200 to -80</span>
+                </div>
+                <canvas id="mc-reward-canvas" class="w-full h-40 rounded-lg bg-slate-950 block"></canvas>
+              </div>
+
+              <!-- Value Function / Policy Heatmap -->
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono text-slate-300 font-semibold">Q-Value / Policy Heatmap</span>
+                  <button id="mc-heatmap-toggle" type="button" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 transition-colors">
+                    Mode: Max Q(s,a)
+                  </button>
+                </div>
+                <canvas id="mc-heatmap-canvas" class="w-full h-40 rounded-lg bg-slate-950 block"></canvas>
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-1.5">
+                  <span>Pos: -1.2 → +0.6</span>
+                  <span>Vel: -0.07 → +0.07</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Learning Parameters -->
+          <div class="lg:col-span-4 rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-5">
+            <div class="text-xs font-mono text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
+              Learning Parameters
+            </div>
+
+            <!-- State Grid Resolution -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-medium text-slate-300">State Grid Resolution</label>
+                <span class="text-[10px] font-mono text-emerald-400">Default: 40×40</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-grid="10" class="mc-grid-btn px-2 py-2 rounded-lg font-mono text-xs border transition-all bg-slate-850 border-slate-700 text-slate-400 hover:text-white">
+                  10×10
+                </button>
+                <button type="button" data-grid="20" class="mc-grid-btn px-2 py-2 rounded-lg font-mono text-xs border transition-all bg-slate-850 border-slate-700 text-slate-400 hover:text-white">
+                  20×20
+                </button>
+                <button type="button" data-grid="40" class="mc-grid-btn px-2 py-2 rounded-lg font-mono text-xs border transition-all bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold">
+                  40×40
+                </button>
+              </div>
+            </div>
+
+            <!-- Exploration Schedule -->
+            <div class="space-y-2">
+              <label for="mc-schedule" class="text-xs font-medium text-slate-300 block">Exploration Schedule (ε Decay)</label>
+              <select id="mc-schedule" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-400">
+                <option value="exponential" selected>Exponential Decay</option>
+                <option value="linear">Linear Decay</option>
+                <option value="cosine">Cosine Decay</option>
+                <option value="constant">Constant (No Decay)</option>
+              </select>
+            </div>
+
+            <!-- Learning Rate (α) -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="mc-alpha" class="text-slate-300">Learning Rate (α)</label>
+                <span id="mc-alpha-val" class="font-mono text-sky-400 font-bold">0.20</span>
+              </div>
+              <input type="range" id="mc-alpha" min="0.05" max="0.80" step="0.05" value="0.20" class="w-full">
+            </div>
+
+            <!-- Discount Factor (γ) -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="mc-gamma" class="text-slate-300">Discount Factor (γ)</label>
+                <span id="mc-gamma-val" class="font-mono text-emerald-400 font-bold">0.990</span>
+              </div>
+              <input type="range" id="mc-gamma" min="0.85" max="0.999" step="0.005" value="0.99" class="w-full">
+            </div>
+
+            <!-- Initial Epsilon (ε₀) -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="mc-eps0" class="text-slate-300">Initial Epsilon (ε₀)</label>
+                <span id="mc-eps0-val" class="font-mono text-sky-400 font-bold">1.00</span>
+              </div>
+              <input type="range" id="mc-eps0" min="0.10" max="1.00" step="0.05" value="1.00" class="w-full">
+            </div>
+
+            <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3 text-[11px] text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">Tip:</strong> Click <span class="font-mono text-emerald-400">Train 500 Episodes</span> once or twice to let the agent discover momentum swings, then click <span class="font-mono text-sky-400">Watch Live Episode</span> to see its greedy policy climb the peak.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="row next"><a class="link" href="mountaincar.html">Read the project →</a><a href="lab.html">All experiments</a></div></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script><script src="learning.js"></script></body></html>

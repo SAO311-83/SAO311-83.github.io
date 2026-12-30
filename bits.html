@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-skip accelerator · Arman Ouraie</title><meta name="description" content="Toggle individual bits to see how a serializer skips work. Each row represents one 8-bit activation, most significant bit first.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
+<body><header><a class="logo" href="index.html">Arman Ouraie</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<button id="theme" aria-label="Switch color theme">◐</button></header>
+
+<main class="studio"><div class="intro"><a class="label" href="lab.html">← Interactive lab</a><h1>Zero-skip accelerator</h1><p>Toggle individual bits to see how a serializer skips work. Each row represents one 8-bit activation, most significant bit first.</p></div>
+<div class="experiment"><div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-8 shadow-2xl">
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-run-sim" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-sky-500/20">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              Run Comparison
+            </button>
+            <button id="btn-random-sparsity" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono text-xs sm:text-sm transition-all">
+              Randomize Sparsity
+            </button>
+            <button id="btn-high-sparsity" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 font-mono text-xs sm:text-sm transition-all">
+              High Sparsity Preset (75%)
+            </button>
+            <button id="btn-ref-preset" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 font-mono text-xs sm:text-sm transition-all">
+              Restore test vector
+            </button>
+          </div>
+          <div class="text-xs font-mono text-slate-400">
+            Zero bits: <span id="sparsity-pct" class="text-emerald-400 font-bold">83.8%</span> (Click a bit to toggle)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Activation bits -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+              <span>17 inputs × 8 bits</span>
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/30 border border-sky-400/70"></span> Set</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-900 border border-slate-700"></span> Zero (Skippable)</span>
+              </div>
+            </div>
+            <div id="pe-grid" class="grid grid-cols-8 gap-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Live Metrics & Speedup Bars -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+                <div class="text-xs font-mono text-slate-400">Bit-serial cycles</div>
+                <div id="metric-serial-lat" class="text-2xl font-mono font-bold text-slate-200 mt-1">136</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Fixed cycles (no skip)</div>
+              </div>
+              <div class="rounded-xl bg-slate-900 border border-emerald-500/30 p-4">
+                <div class="text-xs font-mono text-emerald-400">Zero-skip cycles</div>
+                <div id="metric-zeroskip-lat" class="text-2xl font-mono font-bold text-emerald-400 mt-1">22</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Dynamic cycle bypass</div>
+              </div>
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+                <div class="text-xs font-mono text-slate-400">Skipped bits</div>
+                <div id="metric-skipped-ops" class="text-xl font-mono font-bold text-sky-400 mt-1">114</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Zero bits</div>
+              </div>
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+                <div class="text-xs font-mono text-slate-400">Cycle reduction</div>
+                <div id="metric-speedup" class="text-xl font-mono font-bold text-emerald-400 mt-1">83.8%</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Compared with bit-serial</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart Comparison -->
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-4">
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">Compute cycles (Lower is Better)</div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-slate-300">Bit-Serial Baseline</span>
+                  <span id="bar-serial-label" class="text-slate-400">136</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="bar-serial" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-emerald-400">Zero-Skip Datapath</span>
+                  <span id="bar-zeroskip-label" class="text-emerald-400">22</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="bar-zeroskip" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 68.3%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <p class="note">The model counts arithmetic cycles for 17 inputs and 32 outputs. The original test took 9.73 µs with bit-serial processing and 6.65 µs with zero skipping, including overhead.</p></div><div class="row next"><a class="link" href="zero-skip.html">Read the project →</a><a href="lab.html">All experiments</a></div></main>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/SAO311-83">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<script>
+const menu=document.getElementById('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
+document.getElementById('nav').onclick=()=>{menu.setAttribute('aria-expanded','false');document.getElementById('nav').classList.remove('show')};
+document.getElementById('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+</script><script src="bits.js"></script></body></html>
