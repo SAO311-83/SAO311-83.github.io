@@ -170,7 +170,7 @@
         const toPxY = y => (h - padBot) - ((y + 1.05) / 2.15) * (h - padTop - padBot);
 
         // Background grid lines
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.strokeStyle = 'rgba(188, 204, 127, 0.08)';
         ctx.lineWidth = 1;
         for (let i = 0; i <= 4; i++) {
           const gy = padTop + (i / 4) * (h - padTop - padBot);
@@ -190,8 +190,8 @@
         ctx.lineTo(toPxX(X_MAX), h);
         ctx.closePath();
         const grad = ctx.createLinearGradient(0, padTop, 0, h);
-        grad.addColorStop(0, 'rgba(30, 41, 59, 0.95)');
-        grad.addColorStop(1, 'rgba(15, 23, 42, 0.98)');
+        grad.addColorStop(0, 'rgba(55, 63, 40, 0.95)');
+        grad.addColorStop(1, 'rgba(36, 42, 26, 0.98)');
         ctx.fillStyle = grad;
         ctx.fill();
 
@@ -203,13 +203,13 @@
           if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = '#a3b27e';
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
         // Goal Flag at x = 0.5
         const fx = toPxX(GOAL_X), fy = toPxY(Math.sin(3 * GOAL_X));
-        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeStyle = '#edf2e0';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(fx, fy);
@@ -235,7 +235,7 @@
 
         // Thrust indicator
         if (liveAction === 0) {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+          ctx.fillStyle = 'rgba(188, 204, 127, 0.85)';
           ctx.beginPath();
           ctx.moveTo(18, -2);
           ctx.lineTo(30, 0);
@@ -253,24 +253,24 @@
         }
 
         // Car chassis
-        ctx.fillStyle = carX >= GOAL_X ? '#10b981' : '#38bdf8';
+        ctx.fillStyle = carX >= GOAL_X ? '#10b981' : '#a3b27e';
         ctx.beginPath();
         ctx.roundRect(-16, -9, 32, 14, 5);
         ctx.fill();
 
         // Cabin
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#202415';
         ctx.beginPath();
         ctx.roundRect(-8, -14, 16, 7, 3);
         ctx.fill();
 
         // Wheels
-        ctx.fillStyle = '#e2e8f0';
+        ctx.fillStyle = '#edf2e0';
         ctx.beginPath();
         ctx.arc(-9, 7, 4.5, 0, Math.PI * 2);
         ctx.arc(9, 7, 4.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#202415';
         ctx.beginPath();
         ctx.arc(-9, 7, 1.8, 0, Math.PI * 2);
         ctx.arc(9, 7, 1.8, 0, Math.PI * 2);
@@ -290,8 +290,8 @@
 
         // Grid & y-axis labels
         ctx.font = '10px JetBrains Mono, monospace';
-        ctx.fillStyle = '#64748b';
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.fillStyle = '#85955a';
+        ctx.strokeStyle = 'rgba(208, 205, 182, 0.12)';
         ctx.lineWidth = 1;
         [-80, -140, -200].forEach(val => {
           const y = padT + ((-80 - val) / 120) * ph;
@@ -303,7 +303,7 @@
         });
 
         if (returns.length < 2) {
-          ctx.fillStyle = '#475569';
+          ctx.fillStyle = '#626e42';
           ctx.textAlign = 'center';
           ctx.fillText('Train episodes to plot return curve', padL + pw / 2, padT + ph / 2);
           ctx.textAlign = 'left';
@@ -315,7 +315,7 @@
         const yOf = r => padT + Math.min(1, Math.max(0, (-80 - r) / 120)) * ph;
 
         // Raw returns (subtle)
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.strokeStyle = 'rgba(188, 204, 127, 0.25)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let i = 0; i < n; i += step) {
@@ -367,7 +367,7 @@
             const idx = (xi * gridSize + vi) * 3;
             if (heatmapMode === 'policy') {
               const a = bestAction(idx);
-              ctx.fillStyle = a === 0 ? '#38bdf8' : a === 1 ? '#334155' : '#10b981';
+              ctx.fillStyle = a === 0 ? '#a3b27e' : a === 1 ? '#4c5533' : '#10b981';
             } else {
               const m = Math.max(qTable[idx], qTable[idx + 1], qTable[idx + 2]);
               const norm = (m - minQ) / span;

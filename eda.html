@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
 <body><header><a class="logo" href="index.html">Arman Ouraie</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#about">About me</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="Arman-Ouraie-CV-Olive.pdf">CV ↗</a></nav>
 <button id="theme" aria-label="Switch color theme">◐</button></header>
 <main><article class="case"><a href="index.html#research">← Back to research</a>
  <div class="label">Electronic design automation</div><h1>EDA tools for SystemC</h1><p class="lead">Which synthesis and physical design stages can a SystemC front end reuse?</p>
  <div class="diagram"><span>Verilog<b>Example</b></span> → <span>OpenLane<b>Physical design</b></span> → <span>GDSII<b>Layout</b></span></div><h2>Design</h2><p>I compared OpenLane and Qflow to identify where a SystemC front end could hand off a design to existing tools.</p><h2>My contribution</h2><p>I followed a sample Verilog design through synthesis, placement and routing with OpenLane, examining what each stage consumes and produces.</p><h2>Results</h2><p>The example produced a GDSII layout. The experiment covered the downstream Verilog flow. Integration with a SystemC front end remains a separate step.</p><div class="actions">Research with <a class="link" href="https://scholar.google.com/citations?user=Vud0kaEAAAAJ&amp;hl=en">Prof. Zainalabedin Navabi ↗</a></div></article></main>
-<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV-Olive.pdf">CV (PDF) ↗</a></footer>
 <script>
 const menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));

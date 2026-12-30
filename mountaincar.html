@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
 <body><header><a class="logo" href="index.html">Arman Ouraie</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#about">About me</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="Arman-Ouraie-CV-Olive.pdf">CV ↗</a></nav>
 <button id="theme" aria-label="Switch color theme">◐</button></header>
 <main><article class="case"><a href="index.html#projects">← Back to projects</a>
  <div class="label">Reinforcement learning</div><h1>MountainCar with Q-learning</h1><p class="lead">How do state resolution and exploration affect the ability to build momentum on a hill?</p>
  <div class="diagram"><span>State<b>Position + speed</b></span> → <span>Q-table<b>Action values</b></span> → <span>Action<b>Thrust</b></span></div><h2>Design</h2><p>The car needs to move away from its target first to gather enough momentum. I discretized position and velocity so a table could represent the value of each action.</p><h2>My contribution</h2><p>I implemented tabular Q-learning in Python and compared constant, linear, exponential and logarithmic exploration schedules across three grid resolutions.</p><h2>Results</h2><p>The 40 × 40 grid achieved the highest mean return in the comparison. The saved notebook evaluation averaged −130.02 over 100 episodes. The browser demo trains a new agent independently.</p><div class="actions"><a class="primary" href="learning.html">Open interactive lab →</a><a class="link" href="https://github.com/ArmanOuraie/University-Projects/tree/main/Artificial-Intelligence/03-MountainCar-Q-Learning">View code on GitHub ↗</a></div></article></main>
-<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV-Olive.pdf">CV (PDF) ↗</a></footer>
 <script>
 const menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));

@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="style.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
 <body><header><a class="logo" href="index.html">Arman Ouraie</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#about">About me</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="Arman-Ouraie-CV-Olive.pdf">CV ↗</a></nav>
 <button id="theme" aria-label="Switch color theme">◐</button></header>
 <main><article class="case"><a href="index.html#research">← Back to research</a>
  <div class="label">AI accelerators</div><h1>Preparing tensors for Eyeriss</h1><p class="lead">How much time can we save by moving tensor preparation and output processing from software to streaming hardware?</p>
  <div class="diagram"><span>FP16<b>Activations</b></span> → <span>PLP<b>INT8</b></span> → <span>Eyeriss<b>INT24</b></span></div><h2>Design</h2><p>The PLP is an AXI-Stream block around the Eyeriss accelerator. On input, it can quantize FP16 activations to INT8, reorder and pad the tensor, and encode sparse data. On output, it converts INT24 results to FP16 and supports lookup-table activations, residual addition and INT8 requantization.</p><h2>My contribution</h2><p>I designed Verilog datapaths for activation functions, reordering and padding. I also helped design the AXI4-Stream and AXI4-Lite interfaces and wrote C code for register configuration and lookup-table loading.</p><h2>Results</h2><p>Our team ran YOLOv8 on a Zynq UltraScale+ FPGA. Moving these operations into hardware saved about four seconds per frame in that setup. This figure describes the change in frame time for our system.</p><div class="actions"><a class="primary" href="pipeline.html">Open interactive lab →</a>Research with <a class="link" href="https://ece.ut.ac.ir/~mersali">Prof. Mostafa Ersali Salehi Nasab ↗</a></div></article></main>
-<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV-Olive.pdf">CV (PDF) ↗</a></footer>
 <script>
 const menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
 <body><header><a class="logo" href="index.html">Arman Ouraie</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#about">About me</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="Arman-Ouraie-CV-Olive.pdf">CV ↗</a></nav>
 <button id="theme" aria-label="Switch color theme">◐</button></header>
 
 <main class="studio"><div class="intro"><a class="label" href="lab.html">← Interactive lab</a><h1>Checkers with Minimax</h1><p>You play red and move first. Select a piece, then a highlighted square. Change the search settings before making your move.</p></div>
@@ -33,7 +33,7 @@
 <details class="rules"><summary>Rules, scoring and implementation</summary><p>Red moves up the board. Kings move in both directions. As in my course notebook, captures are optional. A chain of jumps in one direction can be played by selecting its final square. A player without pieces or legal moves loses. The game ends in a draw after 150 individual moves.</p>
 <p>White maximizes the score. Each regular piece is worth 100 points. The evaluation also considers position, advancement, available moves and captures. A cutoff means the remaining alternatives in a branch cannot improve the decision. Statistics describe the last AI search.</p>
 <p>This version runs my Python search in a MicroPython WebAssembly worker. I replaced the Pygame interface and board copying, corrected long jumps and added counters and a trace. The depth limit keeps the demo responsive.</p><a class="link" href="https://github.com/ArmanOuraie/University-Projects/tree/main/Artificial-Intelligence/02B-Checkers-Minimax">Original notebook on GitHub ↗</a></details></main>
-<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV-Olive.pdf">CV (PDF) ↗</a></footer>
 <script>
 const menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));

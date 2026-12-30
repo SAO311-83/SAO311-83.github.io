@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script>try{document.documentElement.classList.toggle("dark",localStorage.theme==="dark")}catch{}</script></head>
 <body><header><a class="logo" href="index.html">Arman Ouraie</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="index.html#about">Background</a><a href="Arman-Ouraie-CV.pdf">CV ↗</a></nav>
+<nav id="nav"><a href="index.html#research">Research</a><a href="index.html#about">About me</a><a href="index.html#projects">Projects</a><a href="lab.html">Interactive lab</a><a href="Arman-Ouraie-CV-Olive.pdf">CV ↗</a></nav>
 <button id="theme" aria-label="Switch color theme">◐</button></header>
 
 <main class="studio"><div class="intro"><a class="label" href="index.html">Arman Ouraie / Experiments</a><h1>Interactive lab</h1><p>Explore hardware and AI through five experiments. Each runs locally in your browser.</p></div>
@@ -11,7 +11,7 @@
 <div class="spotlight"><div><div class="label">Featured experiment &nbsp; / &nbsp; Game search</div><h2>Checkers with Minimax</h2><p>Play against my Python agent. Tune the search depth, switch pruning on or off and step through the decisions behind its reply.</p><a class="primary" href="checkers.html">Play checkers →</a></div><div class="mini" aria-hidden="true"></div></div>
 <div class="experiments"><a class="experiment-link" href="bits.html"><div class="art bits"></div><div><div class="label">01 / Digital design</div><h3>Zero-skip accelerator ↗</h3><p>Toggle individual bits to see how a serializer skips work. Each row represents one 8-bit activation, most significant bit first.</p></div></a><a class="experiment-link" href="filter.html"><div class="art filter"></div><div><div class="label">02 / Signal processing</div><h3>FIR design space ↗</h3><p>Compare FPGA resource use and output rate for a 64-tap audio filter. The endpoints come from Quartus. Intermediate values are estimates.</p></div></a><a class="experiment-link" href="pipeline.html"><div class="art pipeline"></div><div><div class="label">03 / AI hardware</div><h3>Inside the PLP ↗</h3><p>Follow a tensor through the input and output stages of the Eyeriss accelerator. Select a stage to inspect an illustrative example.</p></div></a><a class="experiment-link" href="learning.html"><div class="art learning"></div><div><div class="label">04 / Reinforcement learning</div><h3>MountainCar ↗</h3><p>Train a Q-learning agent to build momentum on a hill. Change the state grid or exploration schedule, then watch a trained episode.</p></div></a></div>
 <script src="gallery.js"></script></main>
-<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV.pdf">CV (PDF) ↗</a></footer>
+<footer><b>Arman Ouraie · Tehran, Iran</b><a class="link" href="mailto:armanouraie@gmail.com">armanouraie@gmail.com</a><a class="link" href="https://github.com/ArmanOuraie">GitHub ↗</a><a class="link" href="Arman-Ouraie-CV-Olive.pdf">CV (PDF) ↗</a></footer>
 <script>
 const menu=document.getElementById('menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('show'));
